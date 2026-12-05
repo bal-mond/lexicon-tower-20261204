@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lexicon Tower — build words, raise a tower</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./word.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-name">LEXICON TOWER</div>
+      <div class="brand-tag">Build words. Raise a tower.</div>
+    </div>
+    <div class="hud-stat">
+      <div class="hud-label">SCORE</div>
+      <div class="hud-value" id="score-value">0</div>
+    </div>
+    <div class="hud-timer">
+      <div class="hud-label">TIME LEFT <span id="timer-text">1:30</span></div>
+      <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+    </div>
+    <div class="hud-stat">
+      <div class="hud-label">WORDS</div>
+      <div class="hud-value small" id="words-count">0</div>
+    </div>
+    <div class="hud-stat wide">
+      <div class="hud-label">BEST WORD</div>
+      <div class="hud-value small" id="best-word">—</div>
+    </div>
+    <button type="button" class="hud-button" id="mute-button">Sound: on (M)</button>
+  </header>
+
+  <main id="stage">
+    <section id="tower-panel" aria-label="Your tower">
+      <div class="panel-title">YOUR TOWER</div>
+      <div id="tower-wrap">
+        <div id="float-points" class="float-points" aria-hidden="true"></div>
+        <div id="tower"></div>
+        <div id="tower-base"></div>
+      </div>
+      <div id="tower-stats" class="panel-note"></div>
+    </section>
+
+    <section id="play-panel" aria-label="Word rack">
+      <div class="panel-title">SPELL A WORD FROM THE RACK</div>
+      <div id="current-word" aria-label="Word being typed"></div>
+      <div id="feedback" class="feedback hint" role="status"></div>
+      <div id="rack" aria-label="Letter rack"></div>
+      <div id="rack-row">
+        <button type="button" class="action-button" id="new-rack-button">New rack (−25) · N</button>
+        <span class="keys-hint">Type letters or click tiles · Enter submit · Backspace undo · Esc clear word · N new rack, R restart, H help, M mute (with no word typed)</span>
+      </div>
+      <div class="panel-title words-title">WORDS FOUND</div>
+      <ul id="words-list"></ul>
+    </section>
+  </main>
+
+  <div id="title-screen" class="overlay">
+    <div class="card">
+      <div class="card-kicker">A WORD GAME IN 90 SECONDS</div>
+      <h1>LEXICON TOWER</h1>
+      <p class="card-lede">Every word you build becomes a floor of your tower. Longer words build taller floors — and spell all 9 letters at once for a <strong>GRAND WORD</strong>: a golden roof worth <strong>+500</strong>.</p>
+      <div class="rules">
+        <div><strong>THE TWIST</strong> — Words are floors. Your tower grows with every word, and only long words make it tall.</div>
+        <div><strong>PLAY</strong> — 90-second rounds. A rack of 9 letters is dealt from one hidden 9-letter word, so a grand word always hides in it. Words need 3+ letters and must be in the word list. Used tiles are replaced, so the rack stays full.</div>
+        <div><strong>SCORE</strong> — Letter values + a length bonus that grows fast (3 letters +5, 9 letters +120). A new rack costs 25 points.</div>
+        <div><strong>CONTROLS</strong> — Type letters or click tiles · Enter to submit · Backspace to undo · Esc clears the word · N new rack · R restart · H how to play · M mute. (N, R, H and M act when no word is being typed — they are letters too.)</div>
+      </div>
+      <button type="button" class="big-button" id="start-button">START — BUILD YOUR TOWER</button>
+      <button type="button" class="link-button" id="howto-button">How to play (H)</button>
+    </div>
+  </div>
+
+  <div id="howto-panel" class="overlay hidden">
+    <div class="card narrow">
+      <h2>HOW TO PLAY</h2>
+      <div class="rules">
+        <div><strong>GOAL</strong> — In 90 seconds, build the tallest tower you can by spelling words from your 9-letter rack.</div>
+        <div><strong>WORDS</strong> — 3 letters or more, in the word list, each word once. Every good word adds a floor: the longer the word, the taller the floor and the bigger the points.</div>
+        <div><strong>GRAND WORD</strong> — Use all 9 rack letters in one word: golden roof, +500 points, fanfare.</div>
+        <div><strong>RACK</strong> — Used letters are replaced automatically. Stuck? Press N for a fresh rack (−25 points).</div>
+        <div><strong>FEEDBACK</strong> — Good words flash green with +points; rejected words shake red and say why: too short, not in the word list, or already used.</div>
+      </div>
+      <button type="button" class="big-button" id="howto-close">GOT IT</button>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="card">
+      <div class="card-kicker">TIME'S UP — YOUR TOWER IS FINISHED</div>
+      <h1>ROUND OVER</h1>
+      <div class="final-score-row">
+        <div><div class="hud-label">FINAL SCORE</div><div class="final-score" id="final-score">0</div></div>
+        <div><div class="hud-label">BEST WORD</div><div class="final-best" id="final-best">—</div></div>
+        <div><div class="hud-label">TOWER</div><div class="final-best" id="final-floors">—</div></div>
+      </div>
+      <div class="final-columns">
+        <div>
+          <div class="panel-title">YOUR FINISHED TOWER</div>
+          <div id="final-tower"></div>
+        </div>
+        <div>
+          <div class="panel-title">WORDS YOU FOUND</div>
+          <ul id="final-words"></ul>
+        </div>
+      </div>
+      <button type="button" class="big-button" id="again-button">PLAY AGAIN (R)</button>
+    </div>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
